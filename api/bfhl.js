@@ -1,4 +1,3 @@
-
 const express = require('express');
 const bodyParser = require('body-parser');
 
@@ -10,9 +9,10 @@ app.post('/', (req, res) => {
         if (!req.body.data || !Array.isArray(req.body.data)) {
             return res.status(400).json({
                 is_success: false,
-                error_message: "Invalid input: 'data' must be an array."
+                error_message: "Invalid input: 'data' field must be an array."
             });
         }
+
         const data = req.body.data;
 
         const userId = "john_doe_17091999";
@@ -26,8 +26,9 @@ app.post('/', (req, res) => {
         let sum = 0;
         let alphabeticalChars = '';
 
+       
         data.forEach(item => {
-            if (!isNaN(item)) {
+            if (!isNaN(item)) { 
                 const number = parseInt(item, 10);
                 sum += number;
                 if (number % 2 === 0) {
@@ -35,22 +36,21 @@ app.post('/', (req, res) => {
                 } else {
                     oddNumbers.push(item.toString());
                 }
-            } 
-            else if (/^[a-zA-Z]+$/.test(item)) {
+            } else if (/^[a-zA-Z]+$/.test(item)) { 
                 alphabets.push(item.toUpperCase());
                 alphabeticalChars += item;
-            } 
-            else {
+            } else { 
                 specialCharacters.push(item);
             }
         });
 
+       
         const reversedAlphabets = alphabeticalChars.split('').reverse().join('');
         let concatString = '';
         for (let i = 0; i < reversedAlphabets.length; i++) {
-            if (i % 2 === 0) {
+            if (i % 2 === 0) { 
                 concatString += reversedAlphabets[i].toUpperCase();
-            } else {
+            } else { 
                 concatString += reversedAlphabets[i].toLowerCase();
             }
         }
